@@ -610,7 +610,7 @@ const SpotiCap = {
     // Description
     var desc = document.createElement('p');
     desc.style.cssText = 'color:#b3b3b3;font-size:13px;margin-bottom:20px;';
-    desc.textContent = 'Mobile Spotify customization framework. Settings coming soon.';
+    desc.textContent = 'put a cap on spotify`s tirany.';
     modal.appendChild(desc);
 
     // The image — load via Java bridge since we're on spotify.com domain
