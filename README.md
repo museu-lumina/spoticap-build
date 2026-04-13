@@ -22,7 +22,7 @@ We did, however, write our own **CSS mapping system** that tags Spotify's DOM el
 
 | Home | Playlist | Switch Devices |
 |:---:|:---:|:---:|
-| ![Home](screenshots/SSHome.jpeg) | ![Playlist](screenshots/SSPlayList.jpeg) | ![Switch Devices](screenshots/SSSwitchDevices.jpeg) |
+| ![Home](https://gitlab.com/spotihater/spoticap/-/raw/master/ScreenShots/SSHome.jpeg) | ![Playlist](https://gitlab.com/spotihater/spoticap/-/raw/master/ScreenShots/SSPlayList.jpeg) | ![Switch Devices](https://gitlab.com/spotihater/spoticap/-/raw/master/ScreenShots/SSSwitchDevices.jpeg) |
 
 ## How it works
 
