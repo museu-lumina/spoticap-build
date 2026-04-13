@@ -1,0 +1,23 @@
+{
+  "default": "default",
+  "themes": [
+    {
+      "name": "default",
+      "label": "SpotiCap Default",
+      "description": "Subtle refinements to the Spotify UI",
+      "file": "default.css"
+    },
+    {
+      "name": "amoled",
+      "label": "AMOLED Dark",
+      "description": "True black backgrounds for OLED screens",
+      "file": "amoled.css"
+    },
+    {
+      "name": "nord",
+      "label": "Nord",
+      "description": "Arctic, north-bluish color palette",
+      "file": "nord.css"
+    }
+  ]
+}

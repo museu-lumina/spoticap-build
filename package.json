@@ -1,0 +1,32 @@
+{
+  "name": "spoticap",
+  "version": "1.0.0",
+  "description": "Spotify web player wrapper with custom CSS theming framework",
+  "main": "index.js",
+  "scripts": {
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "cap:open:ios": "npx cap open ios",
+    "cap:run:android": "npx cap run android",
+    "cap:run:ios": "npx cap run ios"
+  },
+  "keywords": [
+    "spotify",
+    "capacitor",
+    "theming",
+    "css"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/cli": "^8.3.0",
+    "@capacitor/core": "^8.3.0",
+    "@capacitor/ios": "^8.3.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5",
+    "typescript": "^6.0.2"
+  }
+}

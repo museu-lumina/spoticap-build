@@ -1,0 +1,78 @@
+/*
+ * SpotiCap Nord Theme
+ * Arctic color palette inspired by nordtheme.com
+ *
+ * Polar Night: #2e3440 #3b4252 #434c5e #4c566a
+ * Snow Storm:  #d8dee9 #e5e9f0 #eceff4
+ * Frost:       #8fbcbb #88c0d0 #81a1c1 #5e81ac
+ * Aurora:      #bf616a #d08770 #ebcb8b #a3be8c #b48ead
+ */
+
+/* Main backgrounds → Polar Night */
+body,
+.Root,
+.Root__top-container,
+.Root__main-view,
+.main-view-container,
+.os-host,
+.os-viewport {
+  background-color: #2e3440 !important;
+}
+
+/* Sidebar */
+.Root__nav-bar,
+[class*="SidebarContainer"],
+aside,
+nav {
+  background-color: #3b4252 !important;
+}
+
+/* Cards */
+[class*="Card"],
+[class*="card"] {
+  background-color: #3b4252 !important;
+}
+
+/* Text → Snow Storm */
+body, p, span, a, h1, h2, h3, h4, h5, h6, div, li {
+  color: #d8dee9 !important;
+}
+
+/* Primary accent → Frost blue (replacing Spotify green) */
+[class*="Button--style-green"],
+[class*="encore-bright-accent"],
+[style*="background-color: rgb(30, 215, 96)"],
+[style*="background-color:#1ed760"],
+[style*="background-color: #1ed760"] {
+  background-color: #88c0d0 !important;
+  color: #2e3440 !important;
+}
+
+/* Links and highlights */
+a:hover, [role="link"]:hover {
+  color: #88c0d0 !important;
+}
+
+/* Progress bar */
+[class*="ProgressBar"] [class*="slider__"] {
+  background-color: #88c0d0 !important;
+}
+
+/* Now playing bar */
+[class*="NowPlayingBar"],
+footer {
+  background-color: #2e3440 !important;
+  border-top: 1px solid #434c5e !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar-track {
+  background: #2e3440 !important;
+}
+::-webkit-scrollbar-thumb {
+  background: #4c566a !important;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5e81ac !important;
+}

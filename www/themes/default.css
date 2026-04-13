@@ -1,0 +1,714 @@
+/*
+ * SpotiCap Default Theme — Mobile Base + BurntSienna v4
+ *
+ * SELECTOR STRATEGY (no hashed/bundled class names):
+ *   data-testid, aria-label, IDs  → used directly (stable across deploys)
+ *   sc-* classes                  → tagged by spoticap.js via DOM navigation
+ *   [class*="pattern"]            → Encore design system (version-agnostic)
+ *   BEM classes (main-view-container__*) → stable library conventions
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+
+/* ═══════════════════════════════════════════════════════════
+   0. OVERFLOW LOCKDOWN
+   ═══════════════════════════════════════════════════════════ */
+html {
+  overflow: hidden !important;
+}
+
+body {
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  position: fixed !important;
+  inset: 0 !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   1. ROOT — KILL GRID, GO FLEX COLUMN
+   ═══════════════════════════════════════════════════════════ */
+[data-testid="root"] {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  /* Kill Spotify's CSS grid that allocates sidebar columns */
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+  grid-template-areas: none !important;
+  --panel-gap: 0px !important;
+  --left-sidebar-width: 0 !important;
+}
+
+.sc-root-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  /* Detach from any grid placement */
+  grid-column: unset !important;
+  grid-row: unset !important;
+  grid-area: unset !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   2. FIXED LAYOUT: NAV top, MAIN center, PLAYER bottom
+   All three pinned to viewport — bypasses Spotify's grid entirely.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Main view: fixed between nav and player, scrollable */
+#main-view {
+  position: fixed !important;
+  top: 56px !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  z-index: 1 !important;
+  background: #303336 !important;
+}
+
+/* Player wrapper: fixed at viewport bottom */
+.sc-player-wrapper {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  z-index: 9999 !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   3. HIDE DESKTOP PANELS
+   ═══════════════════════════════════════════════════════════ */
+#Desktop_LeftSidebar_Id,
+nav[aria-label="Main"] {
+  display: none !important;
+}
+
+/* Sidebar spacer div (sets --left-sidebar-width inline) */
+:not([data-testid="root"])[style*="--left-sidebar-width"] {
+  display: none !important;
+}
+
+/* Hide right panel by default */
+#Desktop_PanelContainer_Id {
+  display: none !important;
+}
+
+/* Connect overlay is built entirely in JS — no CSS needed here */
+
+.LayoutResizer__resize-bar {
+  display: none !important;
+}
+
+.Root__lyrics-cinema {
+  display: none !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   4. HIDE DESKTOP-ONLY UI
+   ═══════════════════════════════════════════════════════════ */
+button[data-testid="upgrade-button"],
+a[href="/download"],
+button[data-testid="friend-activity-button"],
+button[data-testid="whats-new-feed-button"],
+button[data-testid="fullscreen-mode-button"],
+button[data-testid="pip-toggle-button"],
+a[href="#main-view"],
+[data-testid="topbar-content-wrapper"] {
+  display: none !important;
+}
+
+/* Spotify's dynamic color decorator div (sets page colors from album art) */
+div[style*="--background-base:"][style*="--decorative-base:"] {
+  display: none !important;
+}
+
+/* Artist page header color bar */
+div[style*="background-color: rgb"]:not([data-testid]):not([role]):empty {
+  display: none !important;
+}
+
+/* "Playing on device" banner — push below fixed nav bar */
+div[class*="bright-accent-set"]:has([aria-live="polite"]) {
+  margin-top: 75px !important;
+}
+
+/* Keyboard shortcut hints (Ctrl+Shift+L etc.) */
+span:has(> kbd) {
+  display: none !important;
+}
+
+.body-drag-top {
+  display: none !important;
+}
+
+.main-view-container__mh-footer-container {
+  display: none !important;
+}
+
+#onetrust-consent-sdk {
+  display: none !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   5. TOP NAV BAR
+   ═══════════════════════════════════════════════════════════ */
+[data-testid="global-nav-bar"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  z-index: 10000 !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 8px 12px !important;
+  padding-top: max(8px, env(safe-area-inset-top)) !important;
+  gap: 8px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  background: #242629 !important;
+}
+
+button[data-testid="home-button"] {
+  display: none !important;
+}
+
+/* Search area */
+.sc-nav-search {
+  flex: 1 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.sc-nav-search,
+.sc-nav-search form,
+.sc-nav-search [role="search"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.sc-nav-search input {
+  font-size: 14px !important;
+  height: 36px !important;
+  background: #303336 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #fff !important;
+}
+
+/* User avatar area */
+.sc-nav-user {
+  flex-shrink: 0 !important;
+}
+
+button[data-testid="user-widget-link"] figure {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   6. MAIN VIEW — INNER CONTAINERS
+   ═══════════════════════════════════════════════════════════ */
+.main-view-container,
+.main-view-container__scroll-node,
+[data-overlayscrollbars-viewport] {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+/* <main> element — always full width, zero margins everywhere */
+main {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* All sections/pages inside main — full width, no side waste */
+[data-testid="home-page"],
+[data-testid="artist-page"],
+[data-testid="playlist-page"],
+[data-testid="album-page"],
+[data-testid="search-page"],
+main > section {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* Playlist page — nudge left to fill edge gap */
+main:has([data-testid="playlist-page"]) {
+  margin-left: -8px !important;
+}
+
+[data-testid="action-bar-row"] {
+  padding: 12px !important;
+}
+
+/* Scroll content child: padding so content clears nav/player */
+.main-view-container__scroll-node-child {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  margin-top: 30px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  padding-bottom: 170px !important;
+}
+
+/* Artist pages only — kill side padding */
+.main-view-container__scroll-node-child:has([data-testid="artist-page"]) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Spotify's contentSpacing class — kill left padding, keep right for scroll */
+.contentSpacing {
+  padding: 0 !important;
+  padding-right: 25px !important;
+}
+
+/* Artist page — header no padding, content section 12px */
+[data-testid="artist-page"] .contentSpacing {
+  padding: 0 !important;
+}
+
+/* Artist page content area — the sibling div after the header section */
+[data-testid="artist-page"] > div > div:has([data-overlayscrollbars-initialize]) {
+  padding: 12px !important;
+}
+
+/* Home filter chips container — fix positioning */
+div:has(> .contentSpacing [aria-label="Home Filters"]) {
+  position: relative !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   7. NOW PLAYING BAR — COMPACT BOTTOM BAR
+   ═══════════════════════════════════════════════════════════ */
+aside[data-testid="now-playing-bar"] {
+  min-width: 100vw !important;
+  width: 100vw !important;
+  min-height: 150px !important;
+  padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  background: #1a1b1e !important;
+  border-top: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+/* Player inner — single column stack: track row, then controls row */
+.sc-player-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100vw !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+/* Row 1: track info + connect button */
+.sc-player-track {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 6px 8px 2px 8px !important;
+}
+
+[data-testid="now-playing-widget"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+/* Album art — small */
+[data-testid="CoverSlotCollapsed__container"] {
+  flex-shrink: 0 !important;
+}
+
+[data-testid="now-playing-bar"] [data-testid="CoverSlotCollapsed__container"] img,
+[data-testid="now-playing-bar"] [data-testid="CoverSlotCollapsed__container"] > div {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+/* Track name + artist */
+.sc-track-info {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+[data-testid="now-playing-bar"] [data-testid="context-item-info-title"] {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.sc-track-info [class*="color-text-subdued"] {
+  font-size: 11px !important;
+}
+
+/* Row 2: controls + progress (full width) */
+.sc-player-controls {
+  width: 100% !important;
+  padding: 0 8px 4px !important;
+}
+
+.sc-controls-inner {
+  width: 100% !important;
+  gap: 0 !important;
+}
+
+/* Controls — scaled 2x for large touch targets */
+[data-testid="general-controls"],
+.sc-button-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  transform: scale(2) !important;
+  transform-origin: center center !important;
+  margin: 18px 0 !important;
+}
+
+/* Hide volume bar everywhere */
+[data-testid="volume-bar"],
+button[aria-label*="volume" i] {
+  display: none !important;
+}
+
+/* Hide shuffle/repeat to save space */
+button[aria-label*="Shuffle"],
+button[aria-label*="shuffle"],
+button[aria-label*="repeat"],
+button[aria-label*="Repeat"] {
+  display: none !important;
+}
+
+button[data-testid="control-button-skip-back"],
+button[data-testid="control-button-skip-forward"] {
+  min-width: 28px !important;
+  min-height: 28px !important;
+}
+
+button[data-testid="control-button-playpause"] {
+  min-width: 32px !important;
+  min-height: 32px !important;
+}
+
+button[data-testid="control-button-playpause"] [class*="button-primary__inner"] {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+/* Progress bar */
+.sc-progress-row {
+  width: 100% !important;
+  gap: 4px !important;
+  padding: 0 2px !important;
+  margin-top: 20px !important;
+}
+
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+  font-size: 10px !important;
+  min-width: 28px !important;
+}
+
+/* Right section — hide (connect button is injected into widget by JS) */
+.sc-player-right {
+  display: none !important;
+}
+
+/* Safety — ensure track info and widget are always visible */
+.sc-player-track,
+[data-testid="now-playing-widget"] {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Also hide lyrics/queue if they appear elsewhere */
+button[data-testid="lyrics-button"],
+button[data-testid="control-button-queue"] {
+  display: none !important;
+}
+
+/* General controls — scale up with breathing room */
+[data-testid="general-controls"] {
+  transform: scale(2) !important;
+  transform-origin: center center !important;
+  margin: 16px 12px !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   8. SHORTCUT CARDS — GREETING SECTION
+   ═══════════════════════════════════════════════════════════ */
+.sc-shortcuts-section {
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+.sc-shortcut-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+@media (max-width: 400px) {
+  .sc-shortcut-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.sc-shortcut-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.sc-shortcut-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-radius: 4px !important;
+  height: 56px !important;
+}
+
+/* Thumbnail */
+.sc-shortcut-img {
+  flex-shrink: 0 !important;
+  width: 56px !important;
+  height: 56px !important;
+}
+
+.sc-shortcut-img img,
+[data-testid="shortcut-image"] {
+  width: 56px !important;
+  height: 56px !important;
+  object-fit: cover !important;
+}
+
+/* Text area — the key fix for invisible text */
+.sc-shortcut-text {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 10px !important;
+  overflow: hidden !important;
+}
+
+.sc-shortcut-text span,
+.sc-shortcut-text p,
+.sc-shortcut-text a {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+}
+
+/* Play button */
+.sc-shortcut-play {
+  flex-shrink: 0 !important;
+  margin-right: 6px !important;
+}
+
+.sc-shortcut-play button {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   9. CAROUSELS & SHELVES
+   ═══════════════════════════════════════════════════════════ */
+section[data-shelf] {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* Horizontal scroll inside shelf */
+section[data-shelf] [data-overlayscrollbars-viewport] {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-snap-type: x proximity !important;
+  width: 100% !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   10. CONTENT SPACING
+   ═══════════════════════════════════════════════════════════ */
+/* Horizontal padding handled in section 6 scroll-node-child rule */
+
+
+/* ═══════════════════════════════════════════════════════════
+   11. SCROLLBARS
+   ═══════════════════════════════════════════════════════════ */
+.os-scrollbar {
+  display: none !important;
+}
+
+::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+[data-overlayscrollbars-viewport] {
+  -webkit-overflow-scrolling: touch !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   12. TOUCH — kill hover effects (useless on mobile, cause sticky highlights)
+   ═══════════════════════════════════════════════════════════ */
+@media (hover: none) {
+  *:hover {
+    background-color: inherit !important;
+    color: inherit !important;
+    opacity: 1 !important;
+  }
+}
+
+button:active, [role="button"]:active {
+  opacity: 0.7 !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   ═══════════════════════════════════════════════════════════
+   BURNTSIENNA THEME — COLOR & STYLE
+   Ported from spicetify-themes/BurntSienna by pjaspinski
+
+   Palette:
+     accent/button: #ef8450 (burnt sienna orange)
+     sidebar/player: #242629 (dark charcoal)
+     main bg: #303336 (dark grey)
+     text: #ffffff
+     subtext: #b3b3b3
+   ═══════════════════════════════════════════════════════════
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Global Font ── */
+* {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+/* ── Backgrounds ── */
+body, [data-testid="root"] {
+  background: #303336 !important;
+}
+
+.main-view-container__scroll-node-child,
+main[aria-label*="Spotify"],
+[data-testid="home-page"] {
+  background: #303336 !important;
+}
+
+/* ── Accent — Burnt Sienna Orange ── */
+
+/* Play buttons & accent surfaces (Encore design system) */
+[class*="bright-accent-set"],
+[class*="inverted-light-set"] {
+  --background-base: #ef8450 !important;
+  background-color: #ef8450 !important;
+}
+
+[class*="bright-accent-set"]:hover {
+  background-color: #f5975f !important;
+}
+
+[class*="button-primary__inner"] {
+  background-color: #ef8450 !important;
+}
+
+/* Accent text */
+[class*="color-text-bright-accent"] {
+  color: #ef8450 !important;
+}
+
+/* Chips */
+[class*="legacy-chip--selected"] [class*="legacy-chip__inner"] {
+  background-color: #ef8450 !important;
+  color: #000 !important;
+}
+
+[class*="legacy-chip__inner"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+
+/* ── Text ── */
+h1, h2, h3 {
+  font-weight: 700 !important;
+}
+
+[data-testid="context-item-info-title"] a,
+[data-testid="context-item-link"] {
+  color: #fff !important;
+}
+
+[class*="color-text-subdued"] {
+  color: #b3b3b3 !important;
+}
+
+/* ── Player controls ── */
+.sc-button-row button,
+.sc-controls-inner button {
+  color: #b3b3b3 !important;
+}
+
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+  color: #b3b3b3 !important;
+}
+
+/* ── Polish ── */
+[data-testid="root"] {
+  max-width: none !important;
+}
+
+[data-testid="now-playing-bar"] [data-testid="context-item-info-title"] {
+  font-weight: 600 !important;
+}
+
+/* Scrollbar accent */
+.os-scrollbar-handle {
+  background: #ef8450 !important;
+  border-radius: 8px !important;
+}

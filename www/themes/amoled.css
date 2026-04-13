@@ -1,0 +1,56 @@
+/*
+ * SpotiCap AMOLED Theme
+ * True black backgrounds for power savings on OLED panels.
+ */
+
+/* Force true black on all main backgrounds */
+body,
+.Root,
+.Root__top-container,
+.Root__main-view,
+.main-view-container,
+.os-host,
+.os-viewport,
+[data-testid="rootlist"],
+nav,
+footer,
+.now-playing-bar,
+[class*="TopBar"],
+[class*="navbar"] {
+  background-color: #000000 !important;
+}
+
+/* Sidebar */
+.Root__nav-bar,
+[class*="SidebarContainer"],
+aside {
+  background-color: #000000 !important;
+}
+
+/* Cards and surfaces */
+[class*="Card"],
+[class*="card"],
+[class*="shelf"] {
+  background-color: #0a0a0a !important;
+}
+
+/* Now playing bar */
+[class*="NowPlayingBar"],
+[class*="player-controls"],
+footer {
+  background-color: #000000 !important;
+  border-top: 1px solid #111 !important;
+}
+
+/* Reduce image glow / gradient overlays */
+[class*="Background"] {
+  opacity: 0.4 !important;
+}
+
+/* Scrollbars to match */
+::-webkit-scrollbar-track {
+  background: #000 !important;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a !important;
+}
