@@ -18,6 +18,12 @@ We did, however, write our own **CSS mapping system** that tags Spotify's DOM el
 
 - **Desktop-grade player** : We spoof the user agent to get the full web player instead of Spotify's crippled mobile web experience. Desktop users get nice things. Now you do too.
 
+## Screenshots
+
+| Home | Playlist | Switch Devices |
+|:---:|:---:|:---:|
+| ![Home](screenshots/SSHome.jpeg) | ![Playlist](screenshots/SSPlayList.jpeg) | ![Switch Devices](screenshots/SSSwitchDevices.jpeg) |
+
 ## How it works
 
 ```
