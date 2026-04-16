@@ -68,7 +68,7 @@ body {
 /* Main view: fixed between nav and player, scrollable */
 #main-view {
   position: fixed !important;
-  top: 56px !important;
+  top: 40px !important;
   bottom: 0 !important;
   left: 0 !important;
   width: 100vw !important;
@@ -91,7 +91,24 @@ body {
 /* ═══════════════════════════════════════════════════════════
    3. HIDE DESKTOP PANELS
    ═══════════════════════════════════════════════════════════ */
-#Desktop_LeftSidebar_Id,
+/* Keep sidebar rendered at full viewport height so Spotify's IntersectionObserver-based
+   virtualization can actually detect when sentinels enter the viewport and mount rows.
+   Hidden via z-index:-1 + opacity:0, not display:none. */
+#Desktop_LeftSidebar_Id {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 320px !important;
+  height: 100vh !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  visibility: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
 nav[aria-label="Main"] {
   display: none !important;
 }
@@ -175,12 +192,34 @@ span:has(> kbd) {
   z-index: 10000 !important;
   display: flex !important;
   align-items: center !important;
-  padding: 8px 12px !important;
-  padding-top: max(8px, env(safe-area-inset-top)) !important;
-  gap: 8px !important;
+  padding: 2px 8px !important;
+  padding-top: max(2px, env(safe-area-inset-top)) !important;
+  gap: 6px !important;
   height: auto !important;
-  min-height: 44px !important;
+  min-height: 36px !important;
+  max-height: 68px !important;
   background: #242629 !important;
+}
+
+/* Library button in nav bar — plain icon, no background */
+.sc-library-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 36px !important;
+  height: 36px !important;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.sc-library-btn:active {
+  opacity: 0.6 !important;
 }
 
 button[data-testid="home-button"] {
@@ -213,6 +252,11 @@ button[data-testid="home-button"] {
 /* User avatar area */
 .sc-nav-user {
   flex-shrink: 0 !important;
+}
+
+button[data-testid="user-widget-link"] {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 button[data-testid="user-widget-link"] figure {
@@ -347,6 +391,10 @@ aside[data-testid="now-playing-bar"] {
 /* Album art — small */
 [data-testid="CoverSlotCollapsed__container"] {
   flex-shrink: 0 !important;
+}
+
+[data-testid="now-playing-bar"] [data-testid="CoverSlotCollapsed__container"] {
+  cursor: pointer !important;
 }
 
 [data-testid="now-playing-bar"] [data-testid="CoverSlotCollapsed__container"] img,
